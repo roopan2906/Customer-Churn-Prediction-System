@@ -1,0 +1,25 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    container_name: churn-prediction-api
+    ports:
+      - "8000:8000"
+    environment:
+      - MODELS_DIR=/app/models
+      - MONGO_URI=mongodb://mongo:27017
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    container_name: churn-prediction-mongo
+    profiles: ["logging"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
